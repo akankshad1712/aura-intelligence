@@ -44,7 +44,6 @@ Traditional reporting often presents these signals separately.
 
 It processes historical sales and inventory observations, engineers predictive features, evaluates demand patterns, identifies anomalies, calculates inventory risk, and converts relevant findings into proposals that require human review.
 
-> **Design principle:** Predict with evidence. Surface risk with context. Preserve human authority over business actions.
 
 ## 02 — Platform Overview
 
