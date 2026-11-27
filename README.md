@@ -1,359 +1,323 @@
- <div align="center">
+
+<div align="center">
 
 # ◈ AURA INTELLIGENCE
 
 ### AUTONOMOUS UNIFIED RISK & ANALYTICS INTELLIGENCE
 
-**Turn business data into intelligent decisions.**
+**From raw operational data to explainable business decisions.**
 
-An AI-powered retail and supply-chain intelligence platform combining demand forecasting, anomaly detection, inventory risk analytics, human-reviewed replenishment, and grounded business knowledge.
+An integrated retail intelligence platform that connects demand forecasting, anomaly detection, inventory risk analysis, human-authorized replenishment, and document-grounded business intelligence.
 
 <br/>
 
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-Dashboard-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
-[![Machine Learning](https://img.shields.io/badge/Machine%20Learning-Enabled-8B5CF6?style=for-the-badge)]()
-[![RAG](https://img.shields.io/badge/RAG-Grounded%20AI-06B6D4?style=for-the-badge)]()
+[![FastAPI](https://img.shields.io/badge/FastAPI-REST_API-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-Analytics-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![Scikit-learn](https://img.shields.io/badge/Scikit--learn-ML-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
+[![Tests](https://img.shields.io/badge/Tests-64_Passed-16A34A?style=for-the-badge)](#verification-and-quality)
+[![Coverage](https://img.shields.io/badge/Coverage-99%25-0D9488?style=for-the-badge)](#verification-and-quality)
 
-<br/>
-
-**[Explore Repository](https://github.com/akankshad1712/aura-intelligence) · [API Documentation](http://localhost:8000/docs) · [Architecture](docs/ARCHITECTURE.md)**
+[**Repository**](https://github.com/akankshad1712/aura-intelligence)
+&nbsp; · &nbsp;
+[**API Reference**](http://127.0.0.1:8000/docs)
+&nbsp; · &nbsp;
+[**Author**](mailto:akankshadeshmukh308@gmail.com)
 
 </div>
 
 ---
 
-## ◈ THE IDEA
+## 01 — The Intelligence Behind the Platform
 
-Retail businesses generate sales and inventory data every day. But raw data alone cannot tell a business:
+Retail operations are shaped by interconnected questions:
 
-- Which products may run out of stock?
-- How much demand should be expected?
-- Which sales or inventory patterns look unusual?
-- When should replenishment be considered?
-- What do internal inventory policies and supplier documents recommend?
+- How much demand should each product expect?
+- Which SKUs may face inventory pressure?
+- Are recent sales or stock movements unusual?
+- What replenishment quantity should be considered?
+- Which internal business documents support an operational decision?
 
-**AURA Intelligence connects these questions into one decision-support workflow.**
+Traditional reporting often presents these signals separately.
 
-It transforms historical sales, inventory signals, machine-learning predictions, and business documents into understandable insights and human-reviewed replenishment proposals.
+**AURA Intelligence brings them into one analytical decision-support workflow.**
 
-> **Core philosophy:** Predict intelligently. Explain clearly. Keep business decisions under human control.
+It processes historical sales and inventory observations, engineers predictive features, evaluates demand patterns, identifies anomalies, calculates inventory risk, and converts relevant findings into proposals that require human review.
 
----
+> **Design principle:** Predict with evidence. Surface risk with context. Preserve human authority over business actions.
 
-## ◈ PROJECT AT A GLANCE
+## 02 — Platform Overview
 
-| Dimension | Details |
+| Dimension | Implementation |
 |---|---|
-| Project | AURA Intelligence |
-| Category | AI / ML / Business Intelligence |
+| Product | AURA Intelligence |
 | Domain | Retail analytics and supply-chain intelligence |
-| Backend | Python + FastAPI |
-| Dashboard | Streamlit |
-| Forecasting | Random Forest Regressor |
+| Application architecture | Python-based modular application |
+| Backend | FastAPI |
+| User interface | Streamlit |
+| Forecasting | Random Forest Regression |
 | Anomaly detection | Isolation Forest |
-| Inventory analytics | Explainable risk scoring |
-| Knowledge intelligence | TF-IDF + Retrieval-Augmented Generation |
-| Database | SQLite |
-| API architecture | REST |
-| Deployment support | Docker + Docker Compose configuration |
-| Testing | Pytest + GitHub Actions workflow |
-| Data | Synthetic demonstration dataset |
-| Version | 1.0.0 |
+| Feature engineering | Pandas and NumPy |
+| Risk intelligence | SKU-level inventory risk scoring |
+| Knowledge retrieval | TF-IDF-based RAG |
+| Persistence | SQLite and SQLAlchemy |
+| Visualization | Plotly |
+| Testing | Pytest |
+| Automation | GitHub Actions workflow |
+| Container configuration | Docker and Docker Compose |
 
-## ◈ WHY AURA IS DIFFERENT
+## 03 — The Decision Intelligence Pipeline
 
-| Conventional approach | AURA Intelligence |
-|---|---|
-| Static sales reports | Forecast-driven demand insights |
-| Manual stock monitoring | SKU-level inventory risk analysis |
-| Unexplained alerts | Risk scores with contributing signals |
-| Isolated anomaly checks | Demand and inventory anomaly detection |
-| Manual policy searching | Document-grounded RAG assistant |
-| Uncontrolled replenishment | Human-reviewed action proposals |
-| Disconnected tools | Unified analytics workflow |
-
-AURA is designed around a complete decision-support cycle rather than a collection of disconnected ML models.
-
----
-
-## ◈ SYSTEM ARCHITECTURE
-
-The platform separates data processing, machine-learning intelligence, document retrieval, and human approval into independent stages.
+AURA is organized around a sequence of analytical responsibilities rather than isolated model demonstrations.
 
 ```mermaid
 flowchart TD
-    A["📊 SALES & INVENTORY CSV"] --> B["Data Ingestion & Validation"]
-    B --> C[("SQLite Database")]
-
+    A["Sales & Inventory Data"] --> B["Ingestion and Validation"]
+    B --> C[("SQLite Persistence")]
     C --> D["Feature Engineering"]
 
-    D --> E["Demand Forecasting<br/>Random Forest"]
-    D --> F["Anomaly Detection<br/>Isolation Forest"]
+    D --> E["Demand Forecasting"]
+    D --> F["Anomaly Detection"]
 
-    E --> G["Inventory Risk Engine"]
+    E --> G["Inventory Risk Intelligence"]
     F --> G
 
     G --> H["SKU Risk Register"]
     H --> I["Replenishment Proposal"]
 
-    I --> J{"Human Review"}
-    J -->|Approved| K["Approved Proposal"]
-    J -->|Rejected| L["Rejected Proposal"]
+    I --> J{"Human Authorization"}
+    J -->|Approve| K["Approved Decision"]
+    J -->|Reject| L["Rejected Decision"]
 
-    M["📄 Business Documents<br/>TXT / MD"] --> N["Text Processing & TF-IDF"]
-    N --> O["RAG Retrieval"]
-    O --> P["Grounded Answer + Sources"]
+    M["Business Documents"] --> N["Text Processing"]
+    N --> O["TF-IDF Retrieval"]
+    O --> P["Grounded Knowledge Response"]
 
-    G --> Q["FastAPI REST Services"]
-    P --> Q
+    G --> Q["FastAPI Services"]
     K --> Q
     L --> Q
+    P --> Q
 
-    Q --> R["Streamlit Intelligence Dashboard"]
+    Q --> R["Streamlit Dashboard"]
 
-    classDef source fill:#172554,stroke:#60A5FA,color:#FFFFFF,stroke-width:2px
-    classDef processing fill:#312E81,stroke:#A78BFA,color:#FFFFFF,stroke-width:2px
-    classDef intelligence fill:#064E3B,stroke:#34D399,color:#FFFFFF,stroke-width:2px
-    classDef human fill:#713F12,stroke:#FBBF24,color:#FFFFFF,stroke-width:2px
-    classDef output fill:#164E63,stroke:#22D3EE,color:#FFFFFF,stroke-width:2px
+    classDef input fill:#172554,stroke:#60A5FA,color:#fff
+    classDef process fill:#312E81,stroke:#A78BFA,color:#fff
+    classDef model fill:#064E3B,stroke:#34D399,color:#fff
+    classDef decision fill:#713F12,stroke:#FBBF24,color:#fff
+    classDef output fill:#164E63,stroke:#22D3EE,color:#fff
 
-    class A,M source
-    class B,C,D,N processing
-    class E,F,G,H,O,P intelligence
-    class I,J,K,L human
+    class A,M input
+    class B,C,D,N process
+    class E,F,G,H,O,P model
+    class I,J,K,L decision
     class Q,R output
 ```
 
-### Architecture principles
+### Architectural boundaries
 
-1. **Separation of concerns:** Forecasting, anomaly detection, document retrieval, and approval are separate responsibilities.
-2. **Data validation first:** Uploaded data is checked before analytical processing.
-3. **Explainable risk:** Inventory decisions use identifiable risk signals.
-4. **Grounded answers:** Business questions use retrieved document context and source references.
-5. **Human authority:** ML recommendations do not automatically execute purchasing decisions.
+| Layer | Responsibility |
+|---|---|
+| Data layer | Ingestion, validation, persistence |
+| Intelligence layer | Feature engineering, forecasting, anomaly detection |
+| Risk layer | Inventory exposure assessment and SKU prioritization |
+| Action layer | Proposal generation and human decisions |
+| Knowledge layer | Document processing, retrieval, grounded answers |
+| Interface layer | API access and interactive business dashboard |
 
----
+The separation keeps prediction, interpretation, and operational authorization distinct.
 
-## ◈ CORE INTELLIGENCE MODULES
+## 04 — Core Intelligence Modules
 
-### 01 — Demand Forecasting Engine
+### 01. Demand Forecasting Engine
 
-<sub>FORECASTING · MACHINE LEARNING</sub>
+**Purpose:** Estimate future SKU-level demand from historical observations.
 
-Predicts future SKU-level demand using historical sales patterns and engineered time-series features.
+Implemented capabilities:
 
-**Implemented methodology**
-
-- Random Forest Regression.
-- Historical lag features.
-- Rolling demand averages.
+- Random Forest regression.
 - Calendar-based features.
+- Lag-based demand features.
+- Seven-period rolling statistics.
 - Promotion indicator.
 - Chronological holdout evaluation.
 
-**Why it matters:** Better visibility into expected demand helps businesses evaluate future inventory requirements.
+The forecasting workflow uses historical information to construct model inputs and evaluates predictions against a time-ordered holdout set.
 
-### 02 — Anomaly Detection Engine
+### 02. Anomaly Detection Engine
 
-<sub>UNUSUAL PATTERN DETECTION</sub>
+**Purpose:** Identify observations that differ from learned operational patterns.
 
-Uses Isolation Forest to identify unusual patterns in sales, pricing, and inventory-related features.
-
-| Signal | Analytical purpose |
+| Signal | Analytical use |
 |---|---|
-| Demand variation | Identify unusual sales behaviour |
-| Price variation | Detect unexpected price patterns |
-| Inventory variation | Highlight unusual stock signals |
-| Anomaly indicator | Flag records for further review |
+| Sales variation | Surface unusual demand behaviour |
+| Price variation | Highlight unexpected price patterns |
+| Inventory variation | Identify unusual stock observations |
+| Anomaly output | Prioritize records for investigation |
 
-An anomaly is a review signal, not automatic proof of fraud or an operational error.
+An anomaly is an investigation signal, not automatic evidence of fraud or business failure.
 
-### 03 — Inventory Risk Intelligence
+### 03. Inventory Risk Intelligence
 
-<sub>STOCKOUT RISK · SKU ANALYTICS</sub>
+**Purpose:** Translate demand and stock information into SKU-level risk visibility.
 
-Combines demand forecasts, inventory availability, supplier lead time, variability, and anomaly signals.
+Analytical dimensions include:
 
-**Analytical outputs**
+- Forecasted daily demand.
+- Inventory availability.
+- Supplier lead-time information.
+- Estimated inventory coverage.
+- Risk scoring and classification.
+- Anomaly indicators.
 
-- SKU-level forecasted daily demand.
-- Estimated days of inventory cover.
-- Inventory risk score.
-- Risk classification.
-- Anomaly indicator.
-- Ranked inventory risk register.
+**Output:** A structured inventory risk register designed to help prioritize operational review.
 
-The objective is to identify inventory that may require management attention before a potential stockout.
+### 04. Human-Authorized Replenishment
 
-### 04 — Human-Reviewed Replenishment
-
-<sub>DECISION SUPPORT · CONTROLLED ACTIONS</sub>
-
-Converts inventory insights into proposed replenishment actions.
+**Purpose:** Connect analytical findings with controlled business decisions.
 
 ```mermaid
 flowchart TD
-    A["Inventory Risk Identified"] --> B["Generate Replenishment Proposal"]
-    B --> C["Proposal Status: PENDING"]
-    C --> D{"Human Reviewer"}
+    A["Inventory Risk Identified"] --> B["Create Replenishment Proposal"]
+    B --> C["PENDING"]
+    C --> D{"Reviewer Decision"}
     D -->|Approve| E["APPROVED"]
     D -->|Reject| F["REJECTED"]
-    E --> G["Decision Recorded"]
+    E --> G["Decision and Reviewer Recorded"]
     F --> G
-
-    classDef pending fill:#78350F,stroke:#FBBF24,color:#FFFFFF
-    classDef approved fill:#064E3B,stroke:#34D399,color:#FFFFFF
-    classDef rejected fill:#7F1D1D,stroke:#F87171,color:#FFFFFF
-
-    class C pending
-    class E approved
-    class F rejected
 ```
 
 | Capability | Behaviour |
 |---|---|
-| Proposal generation | Creates a replenishment recommendation |
-| Pending queue | Displays proposals awaiting review |
+| Proposal generation | Creates a suggested replenishment action |
+| Pending queue | Presents proposals awaiting review |
 | Approval | Records an approved decision |
 | Rejection | Records a rejected decision |
-| Audit context | Stores reviewer and decision information |
+| Decision context | Preserves reviewer information |
 
-**Important:** AURA does not automatically place purchase orders. Human authorization remains essential.
+**Control boundary:** AURA proposes replenishment actions; it does not automatically place supplier purchase orders.
 
-### 05 — Business Knowledge Intelligence (RAG)
+### 05. Business Knowledge Intelligence
 
-<sub>RETRIEVAL-AUGMENTED GENERATION · DOCUMENT GROUNDED AI</sub>
+**Purpose:** Make internal business documents searchable and useful during operational analysis.
 
-A business knowledge assistant that answers questions using uploaded business documents.
+Knowledge workflow:
 
-**Knowledge workflow**
+1. Upload a supported TXT or Markdown document.
+2. Process and divide content into manageable chunks.
+3. Build a TF-IDF retrieval representation.
+4. Retrieve context relevant to a question.
+5. Compose an answer using the available evidence.
+6. Return supporting source references.
 
-1. Upload a TXT or MD business document.
-2. Process and split the document into text chunks.
-3. Create a TF-IDF retrieval index.
-4. Retrieve relevant document context.
-5. Compose an answer grounded in retrieved content.
-6. Return source references with the answer.
-
-| Component | Technology |
+| Component | Implementation |
 |---|---|
-| Document processing | Text chunking |
+| Input | TXT and Markdown |
+| Processing | Text chunking |
 | Retrieval | TF-IDF |
-| Knowledge index | Local retrieval |
-| Answer generation | Grounded answer composer |
-| Optional language model | OpenAI-compatible API |
-| Source traceability | Retrieved source references |
+| Response | Grounded answer composition |
+| Traceability | Retrieved source references |
+| Optional language model | OpenAI-compatible API configuration |
 
-The baseline retrieval workflow can operate without an external LLM API key. An optional LLM layer can be configured for answer composition.
+The baseline retrieval workflow does not require an external language-model API key.
 
----
+## 05 — Demonstration Results
 
-## ◈ TECHNOLOGY STACK
+The current demonstration uses a synthetic retail dataset.
 
-| Layer | Technology | Role |
-|---|---|---|
-| Programming | Python | Application development |
-| Backend | FastAPI | REST API services |
-| Dashboard | Streamlit | Interactive analytics interface |
-| Data handling | Pandas, NumPy | Data processing |
-| Machine learning | Scikit-learn | Forecasting and anomaly detection |
-| Visualization | Plotly | Interactive charts |
-| Knowledge retrieval | TF-IDF | Document search |
-| Persistence | SQLite, SQLAlchemy | Data storage and ORM |
-| API communication | Requests | Dashboard-to-backend communication |
-| Containerization | Docker | Container configuration |
-| Testing | Pytest | Automated tests |
-| CI | GitHub Actions | Continuous integration workflow |
-| Version control | Git, GitHub | Source control |
+### Dataset profile
 
----
+| Measure | Observed value |
+|---|---:|
+| Sales records | 1,080 |
+| Distinct SKUs | 6 |
+| Units sold | 24,238 |
+| Latest inventory units | 1,318 |
 
-## ◈ DEMONSTRATION RESULTS
+### Forecast evaluation
 
-The current synthetic demonstration dataset contains:
-
-<div align="center">
-
-| 1,080 | 6 | 24,238 | 1,318 |
-|:---:|:---:|:---:|:---:|
-| Sales records | SKUs | Units sold | Latest inventory units |
-
-</div>
-
-### Forecast model evaluation
-
-A chronological holdout evaluation was performed on the demonstration data.
-
-| Evaluation metric | Result |
+| Metric | Result |
 |---|---:|
 | Holdout observations | 208 |
-| Mean Absolute Error (MAE) | 3.634 |
-| Root Mean Squared Error (RMSE) | 5.103 |
+| Random Forest MAE | 3.634 |
+| Random Forest RMSE | 5.103 |
 | Seasonal-naive MAE | 4.611 |
 
-<sub>Results are from the synthetic demonstration dataset. The lower MAE compared with the seasonal-naive baseline is encouraging for pipeline validation, but it does not establish real-world forecasting performance.</sub>
+**Interpretation**
 
-### Inventory analytics snapshot
+The Random Forest model achieved a lower MAE than the seasonal-naive baseline on this particular chronological holdout.
 
-The dashboard's current demonstration snapshot reports:
+These results demonstrate a functioning evaluation pipeline on synthetic data. They do not establish production forecasting accuracy or guarantee performance on unseen commercial datasets.
 
-| KPI | Observed value |
+### Inventory demonstration snapshot
+
+| Indicator | Observed value |
 |---|---:|
-| High-risk SKUs | 0 |
 | Risk snapshots | 6 |
 | Latest inventory total | 1,318 |
+| High-risk SKUs | 0 |
 
-Risk classifications depend on the configured risk-scoring logic. A zero high-risk count should not be interpreted as proof that every SKU has sufficient stock.
+Risk classifications depend on configured scoring logic. A zero high-risk count is not proof that every product has adequate inventory.
 
----
+## 06 — REST API Surface
 
-## ◈ API REFERENCE
+FastAPI exposes the principal workflows through versioned REST endpoints.
 
-FastAPI exposes the platform's functionality through REST endpoints.
-
-| Method | Endpoint | Description |
+| Method | Endpoint | Responsibility |
 |---|---|---|
-| GET | `/health` | Health check |
+| GET | `/health` | Service health |
 | POST | `/api/v1/data/ingest` | Ingest sales and inventory CSV |
-| GET | `/api/v1/data/quality` | Retrieve data quality report |
+| GET | `/api/v1/data/quality` | Inspect data quality |
 | POST | `/api/v1/models/train` | Train forecasting model |
-| GET | `/api/v1/models/status` | Retrieve model status |
+| GET | `/api/v1/models/status` | Inspect model status |
 | GET | `/api/v1/analytics/overview` | Retrieve business KPIs |
-| POST | `/api/v1/analytics/refresh` | Refresh inventory analytics |
-| GET | `/api/v1/analytics/risks` | Retrieve SKU-level risk register |
-| POST | `/api/v1/actions/propose` | Create replenishment proposal |
-| GET | `/api/v1/actions` | Retrieve action proposals |
+| POST | `/api/v1/analytics/refresh` | Refresh analytics |
+| GET | `/api/v1/analytics/risks` | Retrieve inventory risk register |
+| GET | `/api/v1/actions` | List replenishment proposals |
+| POST | `/api/v1/actions/propose` | Create a proposal |
 | POST | `/api/v1/actions/{id}/decision` | Approve or reject a proposal |
-| POST | `/api/v1/knowledge/ingest` | Index business knowledge |
-| POST | `/api/v1/knowledge/ask` | Ask a business knowledge question |
+| POST | `/api/v1/knowledge/ingest` | Index a business document |
+| POST | `/api/v1/knowledge/ask` | Submit a knowledge question |
 
-**API authentication:** Write endpoints require the `X-API-Key` header.
+Write operations require the configured `X-API-Key` authentication header.
 
-Interactive API documentation:
+Interactive Swagger documentation becomes available when the backend is running:
 
-`http://localhost:8000/docs`
+`http://127.0.0.1:8000/docs`
 
----
+## 07 — Technology Architecture
 
-## ◈ GETTING STARTED
+| Technology | Engineering responsibility |
+|---|---|
+| Python | Core application development |
+| FastAPI | API routing and request handling |
+| Streamlit | Interactive analytics experience |
+| Scikit-learn | Predictive and anomaly models |
+| Pandas | Tabular transformation |
+| NumPy | Numerical computation |
+| SQLAlchemy | Database interaction |
+| SQLite | Relational persistence |
+| Plotly | Data visualization |
+| TF-IDF | Document retrieval |
+| Pytest | Automated verification |
+| GitHub Actions | Workflow automation |
+| Docker | Container configuration |
 
-### Prerequisites
+## 08 — Local Installation
 
-- Python 3.11 or later.
+### Requirements
+
+- Python 3.11 or newer.
 - Git.
-- PowerShell on Windows or a terminal on macOS/Linux.
-- Optional: OpenAI-compatible API credentials for LLM answer composition.
+- PowerShell, Command Prompt, or a Unix-like terminal.
 
-### 1. Clone the repository
+### Step 1 — Clone the repository
 
 ```bash
 git clone https://github.com/akankshad1712/aura-intelligence.git
 cd aura-intelligence
 ```
 
-### 2. Create a virtual environment
+### Step 2 — Create a virtual environment
 
 **Windows PowerShell**
 
@@ -369,13 +333,13 @@ python -m venv .venv
 source .venv/bin/activate
 ```
 
-### 3. Install dependencies
+### Step 3 — Install dependencies
 
 ```bash
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-### 4. Configure environment variables
+### Step 4 — Configure environment variables
 
 **Windows PowerShell**
 
@@ -389,7 +353,7 @@ Copy-Item .env.example .env
 cp .env.example .env
 ```
 
-Open `.env` and configure the following values:
+Configure the values in `.env` according to your environment:
 
 ```env
 AURA_API_KEY=replace-with-a-strong-random-secret
@@ -401,88 +365,77 @@ OPENAI_MODEL=gpt-4o-mini
 LOG_LEVEL=INFO
 ```
 
-Change the default API key before running the application. Never commit `.env` or expose credentials in screenshots or public repositories.
+Use a strong private API key. Never commit `.env` or publish credentials.
 
-### 5. Generate demonstration data
+### Step 5 — Generate demonstration data
 
 ```bash
 python scripts/generate_demo_data.py
 ```
 
-The generated CSV is saved to:
+Generated dataset:
 
-```text
-data/demo_sales_inventory.csv
-```
+`data/demo_sales_inventory.csv`
 
-### 6. Start the FastAPI backend
+### Step 6 — Start the backend
 
 ```bash
-uvicorn app.main:app --host 127.0.0.1 --port 8000
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
-API documentation:
+Backend documentation:
 
-```text
-http://127.0.0.1:8000/docs
-```
+`http://127.0.0.1:8000/docs`
 
-### 7. Start the Streamlit dashboard
+### Step 7 — Launch the dashboard
 
-Open another terminal, activate the virtual environment, and run:
+Open a second terminal, activate the virtual environment, and execute:
 
 ```bash
 streamlit run dashboard/Home.py
 ```
 
-Dashboard:
+Dashboard address:
 
-```text
-http://localhost:8501
-```
+`http://localhost:8501`
 
-### 8. Run the analytics workflow
+### Step 8 — Execute the analytical workflow
 
-Use the dashboard or authenticated API endpoints to:
+1. Ingest the demonstration dataset.
+2. Inspect data quality.
+3. Train the forecasting model.
+4. Refresh analytics.
+5. Examine SKU-level inventory exposure.
+6. Generate a replenishment proposal.
+7. Approve or reject the proposal.
+8. Upload a business document and submit a knowledge question.
 
-1. Ingest the demonstration CSV.
-2. Train the demand forecasting model.
-3. Refresh inventory analytics.
-4. Review SKU-level inventory risk.
-5. Generate a replenishment proposal.
-6. Approve or reject the proposal.
-7. Upload a business document and ask a RAG question.
+## 09 — Input Data Contract
 
----
+AURA expects sales and inventory observations in CSV format.
 
-## ◈ EXPECTED DATA FORMAT
+### Required fields
 
-AURA expects a CSV containing sales and inventory observations.
-
-### Required columns
-
-| Column | Data type | Description |
-|---|---|---|
-| `date` | Date | Sales observation date |
-| `sku` | String | Unique product identifier |
-| `units_sold` | Numeric | Units sold |
-| `inventory_on_hand` | Numeric | Available inventory |
-| `unit_price` | Numeric | Product selling price |
-| `supplier_lead_days` | Numeric | Supplier delivery lead time |
-
-### Optional columns
-
-| Column | Description |
+| Column | Expected information |
 |---|---|
-| `promotion` | Promotion indicator (0/1) |
-| `category` | Product category |
+| `date` | Observation date |
+| `sku` | Product identifier |
+| `units_sold` | Quantity sold |
+| `inventory_on_hand` | Available stock |
+| `unit_price` | Selling price |
+| `supplier_lead_days` | Supplier lead time |
+
+### Optional fields
+
+| Column | Purpose |
+|---|---|
+| `promotion` | Promotion indicator |
+| `category` | Product classification |
 | `supplier` | Supplier identifier |
 
-**Data handling:** AURA validates incoming records, reports rejected rows, and aggregates duplicate SKU/date observations.
+Incoming records are validated, rejected rows are reported, and duplicate SKU/date observations are aggregated by the ingestion workflow.
 
----
-
-## ◈ PROJECT STRUCTURE
+## 10 — Repository Structure
 
 ```text
 aura-intelligence/
@@ -525,21 +478,11 @@ aura-intelligence/
 │   └── Home.py
 │
 ├── data/
-│   └── demo_sales_inventory.csv
-│
-├── docs/
-│   ├── ARCHITECTURE.md
-│   ├── INTERVIEW_GUIDE.md
-│   └── RESUME_BULLETS.md
-│
+├── artifacts/
 ├── knowledge/
 ├── scripts/
-│   └── generate_demo_data.py
-│
+├── docs/
 ├── tests/
-│   ├── test_api.py
-│   ├── test_features.py
-│   └── test_rag.py
 │
 ├── .github/
 │   └── workflows/
@@ -549,130 +492,117 @@ aura-intelligence/
 ├── .gitignore
 ├── Dockerfile
 ├── docker-compose.yml
-├── PROJECT_MANIFEST.json
 ├── requirements.txt
 └── README.md
 ```
 
----
+## 11 — Verification and Quality
 
-## ◈ TESTING & QUALITY
+The latest local full-suite execution produced the following result:
 
-Run the automated test suite from the project root:
+| Verification measure | Result |
+|---|---:|
+| Tests collected | 64 |
+| Tests passed | 64 |
+| Tests failed | 0 |
+| Total statement coverage | 99% |
+| API route coverage | 100% |
+| Service coverage | 100% |
+| Database coverage | 100% |
+
+Run the complete test suite:
 
 ```bash
-pytest -q
+python -m pytest -q
 ```
 
-The repository includes tests covering:
+Run coverage analysis:
 
-- API behaviour.
-- Feature engineering.
-- RAG functionality.
+```bash
+python -m pytest --cov=app --cov-report=term-missing
+```
 
-A GitHub Actions CI workflow is included to support automated project checks.
+The 99% figure is from the latest local coverage report. One defensive branch in the forecasting module remains uncovered.
 
----
+A GitHub Actions workflow is included for automated checks. Its current status can be inspected here:
 
-## ◈ SECURITY & RESPONSIBLE AI
+[![CI](https://github.com/akankshad1712/aura-intelligence/actions/workflows/ci.yml/badge.svg)](https://github.com/akankshad1712/aura-intelligence/actions)
 
-AURA is built with a human-controlled decision-support approach.
+## 12 — Security and Decision Governance
 
-| Area | Design consideration |
+AURA uses a human-controlled decision-support model.
+
+| Concern | Current design |
 |---|---|
 | API access | API-key protection for write operations |
-| Data validation | Validate uploaded CSV records |
-| Document security | Treat uploaded knowledge as untrusted input |
-| AI grounding | Use retrieved context for RAG answers |
-| Business actions | Require human approval |
-| Secrets | Keep API credentials outside version control |
-| Auditability | Record proposal decisions and reviewer context |
+| Input integrity | CSV validation |
+| Knowledge grounding | Retrieval-based context |
+| Document handling | Supported file-type restrictions |
+| Operational decisions | Human approval workflow |
+| Credentials | Environment-based configuration |
+| Decision traceability | Reviewer and decision context |
 
-**Production considerations**
+**Deployment boundary:** This repository is a portfolio implementation, not a certified enterprise production system.
 
-This is a portfolio implementation, not a certified production deployment. A real enterprise deployment would require additional controls such as:
+A commercial deployment would require further work in identity management, role-based permissions, TLS, managed secrets, database migrations, monitoring, resilience, load testing, and security assessment.
 
-- Managed secrets and identity-based authentication.
-- TLS and network security.
-- PostgreSQL with database migrations.
-- Role-based access control.
-- Monitoring, tracing, and alerting.
-- Model drift monitoring and scheduled evaluation.
-- Backup and recovery procedures.
-- Load, security, and integration testing.
+## 13 — Engineering Roadmap
 
----
+| Priority | Planned enhancement | Intended engineering value |
+|---:|---|---|
+| 01 | PostgreSQL and Alembic | More robust relational persistence |
+| 02 | MLflow integration | Experiment and model lifecycle tracking |
+| 03 | Rolling-origin backtesting | More comprehensive forecast evaluation |
+| 04 | Model drift monitoring | Visibility into changing data patterns |
+| 05 | Vector retrieval infrastructure | Scalable document search |
+| 06 | Role-based access control | Granular authorization |
+| 07 | Cloud deployment | Publicly accessible demonstration |
+| 08 | Observability | Operational monitoring and diagnostics |
 
-## ◈ ENGINEERING ROADMAP
+These are future improvements, not features claimed as completed.
 
-Potential next engineering milestones:
+## 14 — Engineering Perspective
 
-| Priority | Enhancement | Benefit |
-|---|---|---|
-| 01 | PostgreSQL + Alembic | Production-oriented persistence |
-| 02 | MLflow | Experiment and model tracking |
-| 03 | Rolling-origin backtesting | Stronger forecast evaluation |
-| 04 | Drift monitoring | Detect changing demand patterns |
-| 05 | Vector database / pgvector | Scalable knowledge retrieval |
-| 06 | Role-based access control | More robust approval security |
-| 07 | Cloud deployment | Accessible hosted demonstration |
-| 08 | Observability | Monitoring and operational visibility |
+AURA was developed to explore how multiple AI and software engineering components can cooperate around a practical operational problem.
 
-These are planned improvements, not claims about existing functionality.
+The central engineering challenge is not simply producing a forecast. It is connecting data quality, predictive signals, risk interpretation, knowledge retrieval, API orchestration, and accountable human decisions into a coherent workflow.
 
----
+The project demonstrates practical work across:
 
-## ◈ PORTFOLIO & CAREER VALUE
-
-AURA demonstrates an end-to-end combination of software engineering, applied machine learning, and business problem-solving.
-
-### Technical competencies demonstrated
-
-- Python application development.
-- REST API design using FastAPI.
-- Data ingestion and validation.
-- Feature engineering and time-series forecasting.
-- Unsupervised anomaly detection.
-- Inventory analytics and risk scoring.
+- Backend engineering and REST API design.
+- Applied machine learning and feature engineering.
+- Data processing and relational persistence.
+- Anomaly detection and inventory analytics.
 - Retrieval-Augmented Generation.
-- SQL database integration.
-- Interactive dashboard development.
 - Human-in-the-loop workflow design.
-- Testing, Git, and CI fundamentals.
+- Automated testing and code-quality measurement.
+- Version control and CI workflow configuration.
 
-### Resume-ready project description
+## 15 — Project Author
 
-**AURA Intelligence — AI-Powered Demand Forecasting & Inventory Risk Platform**
+<div align="center">
 
-Developed an end-to-end retail intelligence application using Python, FastAPI, Streamlit, and Scikit-learn. Implemented Random Forest demand forecasting, Isolation Forest anomaly detection, SKU-level inventory risk scoring, and TF-IDF-based RAG for document-grounded business questions. Designed a human-reviewed replenishment workflow with approval and rejection tracking, integrating analytics through REST APIs and an interactive dashboard.
+### AKANKSHA DESHMUKH
 
----
+**AI / ML · Python Development · Data Intelligence**
 
-## ◈ PROJECT DOCUMENTATION
+Building practical software systems that connect analytical models with understandable, responsible business decisions.
 
-Explore the additional engineering documents:
+[![Email](https://img.shields.io/badge/Email-akankshadeshmukh308%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:akankshadeshmukh308@gmail.com)
+[![GitHub](https://img.shields.io/badge/GitHub-akankshad1712-181717?style=for-the-badge&logo=github)](https://github.com/akankshad1712)
 
-| Resource | Purpose |
-|---|---|
-| [Architecture Notes](docs/ARCHITECTURE.md) | Design decisions and system boundaries |
-| [Interview Guide](docs/INTERVIEW_GUIDE.md) | Technical discussion and project explanation |
-| [Resume Bullets](docs/RESUME_BULLETS.md) | Project achievements and resume wording |
-| [API Documentation](http://localhost:8000/docs) | Interactive local API reference |
+</div>
 
 ---
 
 <div align="center">
 
-## ◈ BUILT TO TURN DATA INTO DECISIONS.
+### ◈ AURA INTELLIGENCE
 
-**AURA Intelligence**
+**FORECAST THE DEMAND. DETECT THE EXPOSURE. EXPLAIN THE SIGNAL.**
 
-*Forecast the demand. Detect the risk. Ground the knowledge. Keep humans in control.*
+*Intelligence is valuable when it leads to decisions that can be understood, reviewed, and trusted.*
 
-<br/>
-
-[![GitHub Repository](https://img.shields.io/badge/VIEW%20SOURCE-GitHub-181717?style=for-the-badge&logo=github)](https://github.com/akankshad1712/aura-intelligence)
-
-**Developed as an AI / ML and Business Intelligence portfolio project.**
+**Designed and developed by Akanksha Deshmukh.**
 
 </div>
