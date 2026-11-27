@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+*.db
+artifacts/*
+!artifacts/.gitkeep
+knowledge/*
+!knowledge/.gitkeep
+.streamlit/
+
+data/*backup*.csv

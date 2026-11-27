@@ -1,0 +1,7 @@
+{
+  "project": "AURA Intelligence",
+  "version": "1.0.0",
+  "files": 50,
+  "demo_data_rows": 1080,
+  "notes": "Synthetic demonstration data; run and validate before making resume claims."
+}
